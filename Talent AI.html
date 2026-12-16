@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Talent AI</title>
+<meta name="claude:search" content="Project website for Talent AI, an event-driven talent extraction pipeline that turns résumés into structured talent profiles. Includes an interactive demo that sends a résumé through the pipeline stages, an explanation of why the design is event-driven, and a project status roadmap. Cool blue paper look with amber event markers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EEF1F6;--surface:#FFFFFF;--ink:#16213E;--muted:#55607A;--line:#CBD3E3;--accent:#2B45F5;--on-accent:#FFFFFF;--signal:#C46F00;
+--display:'Bricolage Grotesque',Georgia,'Times New Roman',serif;--body:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1424;--surface:#171E35;--ink:#E6EAF6;--muted:#9AA5C4;--line:#2A3556;--accent:#8C9BFF;--on-accent:#0F1424;--signal:#F5A93B;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1424;--surface:#171E35;--ink:#E6EAF6;--muted:#9AA5C4;--line:#2A3556;--accent:#8C9BFF;--on-accent:#0F1424;--signal:#F5A93B;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--body)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+header{display:flex;justify-content:space-between;align-items:center;padding:24px 0}
+.logo{font:700 22px var(--display);letter-spacing:-.01em}
+nav a{color:var(--muted);text-decoration:none;margin-left:20px;font-size:15px}
+nav a:hover{color:var(--ink)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);line-height:1.08;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(40px,7vw,76px);font-weight:700;max-width:14ch}
+h2{font-size:clamp(28px,4vw,40px);font-weight:700;margin-bottom:16px}
+h3{font-size:20px;font-weight:500;margin-bottom:6px}
+.lead{font-size:19px;color:var(--muted);max-width:52ch;margin:22px 0 0}
+.hero{padding:40px 0 56px}
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;margin-top:40px}
+.stages{display:flex;gap:0;list-style:none;margin:0 0 20px;padding:0;overflow-x:auto}
+.stages li{flex:1 0 110px;position:relative;padding-top:26px;font:500 15px var(--display);color:var(--muted)}
+.stages li::before{content:"";position:absolute;top:6px;left:0;right:0;height:2px;background:var(--line)}
+.stages li::after{content:"";position:absolute;top:0;left:0;width:14px;height:14px;border-radius:50%;background:var(--surface);border:2px solid var(--line)}
+.stages li.done::before{background:var(--accent)}
+.stages li.done::after{background:var(--accent);border-color:var(--accent)}
+.stages li.on{color:var(--ink)}
+.stages li.on::after{background:var(--signal);border-color:var(--signal);box-shadow:0 0 0 5px color-mix(in srgb,var(--signal) 25%,transparent)}
+pre{margin:0;min-height:150px;background:var(--bg);border-radius:10px;padding:16px;overflow-x:auto;font:14px/1.6 ui-monospace,Menlo,Consolas,monospace;color:var(--ink)}
+.ev{color:var(--signal);font-weight:700}
+.row{display:flex;gap:16px;align-items:center;margin-top:18px;flex-wrap:wrap}
+button{font:500 16px var(--body);background:var(--accent);color:var(--on-accent);border:0;border-radius:8px;padding:12px 22px;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+.hint{color:var(--muted);font-size:14px}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:32px;margin-top:28px}
+.cols p{margin:0;color:var(--muted)}
+.status{list-style:none;padding:0;margin:24px 0 0;max-width:640px}
+.status li{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.status b{font:500 16px var(--display)}
+.status .now{color:var(--signal)}
+footer{padding:32px 0 48px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><span class="logo">Talent AI</span><nav><a href="#how">How it works</a><a href="#why">Why events</a><a href="#status">Status</a></nav></header>
+
+<main>
+<div class="hero">
+<h1>Every résumé, read and structured.</h1>
+<p class="lead">Talent AI is an event-driven pipeline that extracts skills, experience and role fit from résumés as they arrive, and turns each one into a clean talent profile.</p>
+
+<div class="demo" id="how" aria-live="polite">
+<ol class="stages" id="stages"></ol>
+<pre id="log">Press the button to send a résumé through the pipeline.</pre>
+<div class="row"><button id="go">Send a résumé</button><span class="hint">Example events, not real data.</span></div>
+</div>
+</div>
+
+<section>
+<h2>The problem</h2>
+<p class="lead" style="margin-top:0">Hiring teams receive résumés in many formats, and reading them by hand is slow and uneven. Talent AI reads each one the moment it arrives and returns the same structured profile every time.</p>
+</section>
+
+<section id="why">
+<h2>Why event-driven</h2>
+<div class="cols">
+<div><h3>One job per stage</h3><p>Each stage listens for one event, does one task, and announces the result for the next stage.</p></div>
+<div><h3>Scales where needed</h3><p>If extraction is the slow step, run more extractors without touching ingest or scoring.</p></div>
+<div><h3>Failures stay small</h3><p>A résumé that fails to parse is retried on its own while the rest keep flowing.</p></div>
+</div>
+</section>
+
+<section id="status">
+<h2>Where the project is</h2>
+<p class="lead" style="margin-top:0">We are at the beginning stage.</p>
+<ul class="status">
+<li><b class="now">Now</b><span>Define the events and the stages of the pipeline.</span></li>
+<li><b>Next</b><span>Build ingest and parsing.</span></li>
+<li><b>Then</b><span>Add skill extraction and scoring.</span></li>
+<li><b>Finally</b><span>Publish finished profiles and demo the full flow.</span></li>
+</ul>
+</section>
+</main>
+
+<footer>Talent AI, a team project.</footer>
+</div>
+
+<script>
+const S=[
+{n:'Ingest',e:'resume.received',p:{file:'cv_0412.pdf',source:'upload'}},
+{n:'Parse',e:'text.parsed',p:{pages:2,language:'en'}},
+{n:'Extract',e:'skills.extracted',p:{skills:['Python','SQL','Kafka'],years:6}},
+{n:'Score',e:'profile.scored',p:{role_fit:0.82}},
+{n:'Publish',e:'talent.profile.ready',p:{profile:'tp_0412'}}];
+const ol=document.getElementById('stages'),log=document.getElementById('log'),btn=document.getElementById('go');
+S.forEach(s=>{const li=document.createElement('li');li.textContent=s.n;ol.appendChild(li)});
+const lis=[...ol.children];
+function run(){
+  btn.disabled=true;log.textContent='';lis.forEach(l=>l.className='');
+  let i=0;
+  (function step(){
+    if(i>0)lis[i-1].className='done';
+    if(i>=S.length){btn.disabled=false;btn.textContent='Send another';return}
+    lis[i].className='on';
+    const s=S[i];
+    const a=document.createElement('span');a.className='ev';a.textContent=s.e;
+    log.appendChild(a);
+    log.appendChild(document.createTextNode(' '+JSON.stringify(s.p)+'\n'));
+    i++;setTimeout(step,900);
+  })();
+}
+btn.addEventListener('click',run);
+</script>
+</body>
+</html>
